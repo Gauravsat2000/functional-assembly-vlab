@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulation | Functional Assembly and Tolerance Verification</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/lab.css">
+</head>
+<body class="simulation-page">
+  <header>
+    <div class="header-left">
+      <a class="return-link" href="procedure.html">&larr; Back to experiment</a>
+      <a class="brand-logo" href="index.html">
+        <svg width="40" height="40" viewBox="0 0 44 44" aria-hidden="true">
+          <circle cx="22" cy="22" r="20" fill="#235779"/>
+          <path d="M13 28 L22 11 L31 28 Z" fill="none" stroke="#ff6900" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="22" cy="23" r="3" fill="#fff"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-title">Virtual Labs</span>
+          <span class="brand-sub">Technical College</span>
+        </span>
+      </a>
+    </div>
+    <div class="header-actions">
+      <span class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+      <a class="pill-btn" href="feedback.html">Rate Me</a>
+      <a class="pill-btn" href="feedback.html#report">Report a Bug</a>
+    </div>
+  </header>
+
+  <div class="breadcrumb">
+    Technical College <span class="sep">&rsaquo;</span> Manufacturing &amp; Metrology Virtual Lab <span class="sep">&rsaquo;</span> Simulation
+  </div>
+
+  <div class="layout">
+    <main>
+      <h1 class="exp-title">Functional Assembly and Tolerance Verification</h1>
+
+      <section id="lab">
+        <div class="viewbar">
+          <span class="viewbar-label">Interactive simulation</span>
+          <button type="button" class="view-btn" id="view">&#x26F6; Full screen</button>
+        </div>
+
+        <div class="workgrid">
+          <aside class="controls">
+            <details class="help" open>
+              <summary>Getting started</summary>
+              <ol>
+                <li>Select a <strong>Lab Module</strong> or <strong>Preset</strong>.</li>
+                <li>Adjust torque, bore clearance, radial offset, and load.</li>
+                <li>Click <strong>Initialize assembly</strong> to load the bench.</li>
+                <li>Use <strong>&#9654; Play</strong> or <strong>Next</strong> to animate each stage.</li>
+                <li>Click any part in the diagram to inspect its tolerance.</li>
+              </ol>
+            </details>
+
+            <div class="ctrl-group">
+              <label for="mode">Lab Module</label>
+              <select id="mode">
+                <option value="all">Full 4-Stage Workflow (All Topics)</option>
+                <option value="assembly">1. Mechanical Assembly (Pins, Keys, Bolts, Screws)</option>
+                <option value="functional">2. Functional Testing (Torque &amp; Backlash)</option>
+                <option value="alignment">3. Alignment Verification (Dial Indicator TIR)</option>
+                <option value="inspection">4. Assembly Quality Inspection (Go/No-Go)</option>
+              </select>
+            </div>
+
+            <div class="ctrl-group">
+              <label for="preset">Test Case Preset</label>
+              <select id="preset">
+                <option value="nominal">Nominal Precision Fit (Pass)</option>
+                <option value="undertorque">Under-Torqued &amp; Misaligned (Fail)</option>
+                <option value="oversize">Oversized Bore &amp; Loose Key (Fail)</option>
+                <option value="borderline">Borderline Tolerance (Pass)</option>
+              </select>
+            </div>
+
+            <div class="ctrl-group">
+              <label for="torque">Bolt/Screw Torque (Target: 45 N&middot;m)</label>
+              <input type="range" id="torque" min="15" max="70" step="1" value="45">
+              <div class="range-readout"><span>15 N&middot;m</span><strong id="torque-val">45 N&middot;m</strong><span>70 N&middot;m</span></div>
+            </div>
+
+            <div class="ctrl-group">
+              <label for="clearance">Hub Bore Clearance H7/g6 (Max: 35 &mu;m)</label>
+              <input type="range" id="clearance" min="2" max="60" step="1" value="18">
+              <div class="range-readout"><span>2 &mu;m</span><strong id="clearance-val">18 &mu;m</strong><span>60 &mu;m</span></div>
+            </div>
+
+            <div class="ctrl-group">
+              <label for="offset">Axis Radial Offset (Max: 0.015 mm)</label>
+              <input type="range" id="offset" min="0" max="45" step="1" value="8">
+              <div class="range-readout"><span>0.000 mm</span><strong id="offset-val">0.008 mm</strong><span>0.045 mm</span></div>
+            </div>
+
+            <div class="ctrl-group">
+              <label for="load">Functional Test Load (N&middot;m)</label>
+              <input type="range" id="load" min="40" max="240" step="10" value="120">
+              <div class="range-readout"><span>40 N&middot;m</span><strong id="load-val">120 N&middot;m</strong><span>240 N&middot;m</span></div>
+            </div>
+
+            <div class="labbuttons">
+              <button type="button" class="labbtn" id="init-btn">Initialize assembly</button>
+              <button type="button" class="labbtn ghost" id="rand-btn">Randomize</button>
+            </div>
+
+            <div class="ctrl-group">
+              <label for="speed">Playback Speed</label>
+              <select id="speed">
+                <option value="1600">Slow (1.6 s)</option>
+                <option value="850" selected>Normal (0.85 s)</option>
+                <option value="320">Fast (0.32 s)</option>
+              </select>
+            </div>
+
+            <div class="labbuttons">
+              <button type="button" class="labbtn play" id="play-btn">&#9654; Play</button>
+              <button type="button" class="labbtn prev" id="prev-btn">Previous</button>
+              <button type="button" class="labbtn next" id="next-btn">Next</button>
+              <button type="button" class="labbtn reset" id="reset-btn">Reset</button>
+              <button type="button" class="labbtn" id="runall-btn">Run all</button>
+            </div>
+
+            <div id="status">Ready &middot; Nominal Precision Fit</div>
+          </aside>
+
+          <article class="visualizer">
+            <div class="stagehead">
+              <div id="stage">Stage 0: Assembly Staging Bench</div>
+              <div id="counter">1 / 1</div>
+            </div>
+
+            <progress id="progress" value="1" max="1"></progress>
+
+            <div id="explain" aria-live="polite">
+              Click <strong>Next</strong> or <strong>&#9654; Play</strong> to begin the animated assembly, functional testing, alignment verification, and quality inspection sequence.
+            </div>
+
+            <div class="legend">
+              <span class="legend-item"><span class="swatch base"></span> Staged / Seated</span>
+              <span class="legend-item"><span class="swatch active"></span> Active Operation</span>
+              <span class="legend-item"><span class="swatch pass"></span> Verified Pass</span>
+              <span class="legend-item"><span class="swatch fail"></span> Out of Tolerance</span>
+            </div>
+
+            <div id="visual"></div>
+
+            <div id="inspect" class="guide">
+              Component Inspector: Click any part in the assembly diagram above to inspect its fit, material, and live tolerance.
+            </div>
+
+            <div id="stats" class="metrics">
+              <div class="metric-card">
+                <div class="metric-label">Fasteners &amp; Locators</div>
+                <div class="metric-val" id="m-fasteners">0 / 4</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Measured Runout (TIR)</div>
+                <div class="metric-val" id="m-tir">-- mm</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Verification Checks</div>
+                <div class="metric-val" id="m-checks">0 / 3</div>
+              </div>
+            </div>
+
+            <div id="result" class="final"></div>
+
+            <details class="logbox" open>
+              <summary>Execution log</summary>
+              <ol id="history"></ol>
+            </details>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/simulation.js"></script>
+</body>
+</html>

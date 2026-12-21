@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pretest | Functional Assembly and Tolerance Verification</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <header>
+    <div class="header-left">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a class="brand-logo" href="index.html">
+        <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+          <circle cx="22" cy="22" r="20" fill="#235779"/>
+          <path d="M13 28 L22 11 L31 28 Z" fill="none" stroke="#ff6900" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="22" cy="23" r="3" fill="#fff"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-title">Virtual Labs</span>
+          <span class="brand-sub">Technical College</span>
+        </span>
+      </a>
+    </div>
+    <div class="header-actions">
+      <span class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+      <a class="pill-btn" href="feedback.html">Rate Me</a>
+      <a class="pill-btn" href="feedback.html#report">Report a Bug</a>
+    </div>
+  </header>
+
+  <div class="breadcrumb">
+    Technical College <span class="sep">&rsaquo;</span> Manufacturing &amp; Metrology Virtual Lab <span class="sep">&rsaquo;</span> Experiments
+  </div>
+
+  <div class="layout">
+    <nav class="sidebar" aria-label="Experiment sections">
+      <ul>
+        <li><a href="index.html">Aim</a></li>
+        <li><a href="theory.html">Theory</a></li>
+        <li><a class="active" href="pretest.html">Pretest</a></li>
+        <li><a href="procedure.html">Procedure</a></li>
+        <li><a href="simulation.html">Simulation</a></li>
+        <li><a href="posttest.html">Posttest</a></li>
+        <li><a href="references.html">References</a></li>
+        <li><a href="contributors.html">Contributors</a></li>
+        <li><a href="feedback.html">Feedback</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <h1 class="exp-title">Functional Assembly and Tolerance Verification</h1>
+      <h2 class="section-heading">Pretest</h2>
+      <p>Answer the following questions before performing the simulation to test your baseline understanding.</p>
+
+      <form class="quiz" id="quiz">
+        <fieldset data-answer="b" data-explain="Dowel pins establish accurate, repeatable geometric location between mating parts before fasteners are tightened.">
+          <legend>1. What is the primary function of a dowel pin in a mechanical assembly?</legend>
+          <label><input type="radio" name="q1" value="a" required> To apply high axial clamping preload</label>
+          <label><input type="radio" name="q1" value="b"> To precisely locate and align mating components</label>
+          <label><input type="radio" name="q1" value="c"> To transmit high rotational torque on a shaft</label>
+          <div class="feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset data-answer="c" data-explain="A parallel key locks the hub to the shaft positively to transmit torque without slip.">
+          <legend>2. Which element is specifically used to prevent relative rotation and transmit torque between a shaft and a hub?</legend>
+          <label><input type="radio" name="q2" value="a" required> Machine screw</label>
+          <label><input type="radio" name="q2" value="b"> Flat washer</label>
+          <label><input type="radio" name="q2" value="c"> Parallel key</label>
+          <div class="feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset data-answer="a" data-explain="A dial test indicator measures Total Indicator Reading (TIR) as the shaft rotates 360 degrees.">
+          <legend>3. Which instrument is commonly used to verify radial runout (TIR) of an assembled rotating shaft?</legend>
+          <label><input type="radio" name="q3" value="a" required> Dial test indicator (DTI)</label>
+          <label><input type="radio" name="q3" value="b"> Vernier depth gauge</label>
+          <label><input type="radio" name="q3" value="c"> Torque wrench</label>
+          <div class="feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset data-answer="b" data-explain="For an acceptable bore, the Go plug gauge must enter smoothly while the No-Go gauge must not enter.">
+          <legend>4. During Go / No-Go gauge quality inspection of a bore, an acceptable part must:</legend>
+          <label><input type="radio" name="q4" value="a" required> Allow both Go and No-Go gauges to enter</label>
+          <label><input type="radio" name="q4" value="b"> Allow the Go gauge to enter and reject the No-Go gauge</label>
+          <label><input type="radio" name="q4" value="c"> Reject both Go and No-Go gauges</label>
+          <div class="feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset data-answer="a" data-explain="A cap screw threads directly into a tapped hole in a mating component, whereas a bolt uses a nut.">
+          <legend>5. How does a bolt typically differ from a cap screw in structural assembly?</legend>
+          <label><input type="radio" name="q5" value="a" required> A bolt passes through clearance holes and is secured with a nut</label>
+          <label><input type="radio" name="q5" value="b"> A bolt has no head and is pressed in with a hammer</label>
+          <label><input type="radio" name="q5" value="c"> A bolt is only used for wood joints</label>
+          <div class="feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <div class="quiz-actions">
+          <button type="submit" class="btn">Check Answers</button>
+          <button type="button" class="btn secondary" id="quiz-reset">Reset</button>
+        </div>
+        <p id="score"></p>
+      </form>
+    </main>
+  </div>
+
+  <footer>
+    <div class="footer-col">
+      <h4>Community Links</h4>
+      <ul>
+        <li><a href="https://www.vlab.co.in/" target="_blank" rel="noopener">Sakshat Portal</a></li>
+        <li><a href="https://www.vlab.co.in/" target="_blank" rel="noopener">Outreach Portal</a></li>
+        <li><a href="https://www.vlab.co.in/" target="_blank" rel="noopener">FAQ: Virtual Labs</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <ul>
+        <li>General Information: 011-26582050</li>
+        <li>Email: support@vlabs.ac.in</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Follow Us</h4>
+      <ul>
+        <li><a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">AGPL 3.0 License</a></li>
+        <li><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="js/shell.js"></script>
+</body>
+</html>

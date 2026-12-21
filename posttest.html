@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Posttest | Functional Assembly and Tolerance Verification</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <header>
+    <div class="header-left">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a class="brand-logo" href="index.html">
+        <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+          <circle cx="22" cy="22" r="20" fill="#235779"/>
+          <path d="M13 28 L22 11 L31 28 Z" fill="none" stroke="#ff6900" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="22" cy="23" r="3" fill="#fff"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-title">Virtual Labs</span>
+          <span class="brand-sub">Technical College</span>
+        </span>
+      </a>
+    </div>
+    <div class="header-actions">
+      <span class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+      <a class="pill-btn" href="feedback.html">Rate Me</a>
+      <a class="pill-btn" href="feedback.html#report">Report a Bug</a>
+    </div>
+  </header>
+
+  <div class="breadcrumb">
+    Technical College <span class="sep">&rsaquo;</span> Manufacturing &amp; Metrology Virtual Lab <span class="sep">&rsaquo;</span> Experiments
+  </div>
+
+  <div class="layout">
+    <nav class="sidebar" aria-label="Experiment sections">
+      <ul>
+        <li><a href="index.html">Aim</a></li>
+        <li><a href="theory.html">Theory</a></li>
+        <li><a href="pretest.html">Pretest</a></li>
+        <li><a href="procedure.html">Procedure</a></li>
+        <li><a href="simulation.html">Simulation</a></li>
+        <li><a class="active" href="posttest.html">Posttest</a></li>
+        <li><a href="references.html">References</a></li>
+        <li><a href="contributors.html">Contributors</a></li>
+        <li><a href="feedback.html">Feedback</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <h1 class="exp-title">Functional Assembly and Tolerance Verification</h1>
+      <h2 class="section-heading">Posttest</h2>
+      <p>Complete this assessment after running the simulation to verify your understanding of assembly, alignment, and tolerance inspection.</p>
+
+      <form class="quiz" id="quiz">
+        <fieldset data-answer="b" data-explain="Dowel pins must be seated first to establish datum alignment before bolts clamp the housing.">
+          <legend>1. What is the correct assembly sequence for a doweled and bolted bearing housing?</legend>
+          <label><input type="radio" name="q1" value="a" required> Fully torque bolts first, then drive in dowel pins</label>
+          <label><input type="radio" name="q1" value="b"> Seat dowel pins for datum alignment first, then tighten bolts in a cross pattern</label>
+          <label><input type="radio" name="q1" value="c"> Run the functional torque test before inserting the key</label>
+          <div class="feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset data-answer="a" data-explain="Total Indicator Reading (TIR) is max minus min: +0.014 - (-0.011) = 0.025 mm, which passes the 0.030 mm limit.">
+          <legend>2. If a dial indicator reads +0.014 mm max and -0.011 mm min over one shaft revolution, what is the TIR?</legend>
+          <label><input type="radio" name="q2" value="a" required> 0.025 mm (Pass for &le; 0.030 mm limit)</label>
+          <label><input type="radio" name="q2" value="b"> 0.003 mm (Pass)</label>
+          <label><input type="radio" name="q2" value="c"> 0.050 mm (Fail)</label>
+          <div class="feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset data-answer="c" data-explain="Under-torqued bolts lack sufficient clamping preload, leading to flange separation, vibration, and misalignment under load.">
+          <legend>3. What is the most likely failure mode if flange bolts are tightened to only 40% of target torque?</legend>
+          <label><input type="radio" name="q3" value="a" required> Bolt thread stripping from excessive tension</label>
+          <label><input type="radio" name="q3" value="b"> Improved coaxiality due to lower friction</label>
+          <label><input type="radio" name="q3" value="c"> Loss of clamping preload, joint slip, and vibration during functional testing</label>
+          <div class="feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset data-answer="b" data-explain="Excessive keyway clearance causes rotational backlash and impact loading when torque reverses.">
+          <legend>4. During functional testing, excessive rotational backlash between shaft and hub indicates:</legend>
+          <label><input type="radio" name="q4" value="a" required> Over-tightened cap screws</label>
+          <label><input type="radio" name="q4" value="b"> Excessive key/keyway clearance or worn key fit</label>
+          <label><input type="radio" name="q4" value="c"> Perfectly aligned dowel pins</label>
+          <div class="feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset data-answer="a" data-explain="If the No-Go gauge enters the bore, the bore is oversized beyond its upper tolerance limit and must be rejected.">
+          <legend>5. During final Assembly Quality Inspection, if the No-Go plug gauge enters the hub bore, what is the verdict?</legend>
+          <label><input type="radio" name="q5" value="a" required> Reject — the bore is oversized beyond upper tolerance</label>
+          <label><input type="radio" name="q5" value="b"> Pass — extra clearance improves lubrication</label>
+          <label><input type="radio" name="q5" value="c"> Re-torque the dowel pins</label>
+          <div class="feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <div class="quiz-actions">
+          <button type="submit" class="btn">Check Answers</button>
+          <button type="button" class="btn secondary" id="quiz-reset">Reset</button>
+        </div>
+        <p id="score"></p>
+      </form>
+    </main>
+  </div>
+
+  <footer>
+    <div class="footer-col">
+      <h4>Community Links</h4>
+      <ul>
+        <li><a href="https://www.vlab.co.in/" target="_blank" rel="noopener">Sakshat Portal</a></li>
+        <li><a href="https://www.vlab.co.in/" target="_blank" rel="noopener">Outreach Portal</a></li>
+        <li><a href="https://www.vlab.co.in/" target="_blank" rel="noopener">FAQ: Virtual Labs</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <ul>
+        <li>General Information: 011-26582050</li>
+        <li>Email: support@vlabs.ac.in</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Follow Us</h4>
+      <ul>
+        <li><a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">AGPL 3.0 License</a></li>
+        <li><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="js/shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Theory | Functional Assembly and Tolerance Verification</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <header>
+    <div class="header-left">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a class="brand-logo" href="index.html">
+        <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+          <circle cx="22" cy="22" r="20" fill="#235779"/>
+          <path d="M13 28 L22 11 L31 28 Z" fill="none" stroke="#ff6900" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="22" cy="23" r="3" fill="#fff"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-title">Virtual Labs</span>
+          <span class="brand-sub">Technical College</span>
+        </span>
+      </a>
+    </div>
+    <div class="header-actions">
+      <span class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+      <a class="pill-btn" href="feedback.html">Rate Me</a>
+      <a class="pill-btn" href="feedback.html#report">Report a Bug</a>
+    </div>
+  </header>
+
+  <div class="breadcrumb">
+    Technical College <span class="sep">&rsaquo;</span> Manufacturing &amp; Metrology Virtual Lab <span class="sep">&rsaquo;</span> Experiments
+  </div>
+
+  <div class="layout">
+    <nav class="sidebar" aria-label="Experiment sections">
+      <ul>
+        <li><a href="index.html">Aim</a></li>
+        <li><a class="active" href="theory.html">Theory</a></li>
+        <li><a href="pretest.html">Pretest</a></li>
+        <li><a href="procedure.html">Procedure</a></li>
+        <li><a href="simulation.html">Simulation</a></li>
+        <li><a href="posttest.html">Posttest</a></li>
+        <li><a href="references.html">References</a></li>
+        <li><a href="contributors.html">Contributors</a></li>
+        <li><a href="feedback.html">Feedback</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <h1 class="exp-title">Functional Assembly and Tolerance Verification</h1>
+      <h2 class="section-heading">Theory</h2>
+
+      <h3>1. Introduction</h3>
+      <p>
+        In mechanical engineering, a product's reliability depends not only on individual component machining accuracy, but also on how parts are joined, located, aligned, and verified during assembly. <strong>Functional assembly</strong> integrates mating parts using standardized fasteners and locating elements so the mechanism transmits loads safely, maintains geometric alignment, and satisfies interchangeability requirements.
+      </p>
+
+      <h3>2. Notation &amp; Tolerance Symbols</h3>
+      <div class="scroll">
+        <table class="vl-table">
+          <thead>
+            <tr>
+              <th>Symbol / Term</th>
+              <th>Meaning</th>
+              <th>Typical Specification</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>IT6 – IT7</code></td>
+              <td>ISO International Tolerance grade for precision shafts and bores</td>
+              <td><code>H7/g6</code> (clearance), <code>H7/k6</code> (transition)</td>
+            </tr>
+            <tr>
+              <td><code>T<sub>tight</sub></code></td>
+              <td>Fastener tightening torque (N&middot;m)</td>
+              <td><code>T = K &middot; F<sub>p</sub> &middot; d</code> (where <code>K &approx; 0.20</code>)</td>
+            </tr>
+            <tr>
+              <td><code>TIR</code></td>
+              <td>Total Indicator Reading (radial runout on dial gauge)</td>
+              <td><code>TIR &le; 0.030 mm</code></td>
+            </tr>
+            <tr>
+              <td><code>&delta;<sub>align</sub></code></td>
+              <td>Axis coaxiality / parallelism deviation between mating housings</td>
+              <td><code>&delta;<sub>align</sub> &le; 0.025 mm</code></td>
+            </tr>
+            <tr>
+              <td><code>&tau;<sub>key</sub></code></td>
+              <td>Shear stress on parallel key under transmitted torque <code>T<sub>load</sub></code></td>
+              <td><code>&tau;<sub>key</sub> = 2T<sub>load</sub> / (d &middot; b &middot; L)</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>3. Mechanical Assembly Elements</h3>
+      <h4>3.1 Dowel Pins (Precision Location)</h4>
+      <p>
+        <strong>Dowel pins</strong> are hardened cylindrical pins (typically ground to <code>m6</code> or <code>h6</code>) pressed into reamed <code>H7</code> holes to establish repeatable 2D/3D datum alignment between mating plates or housings <em>before</em> clamping fasteners are tightened. Pins carry shear and location loads, never clamping tension.
+      </p>
+
+      <h4>3.2 Bolts and Screws (Clamping &amp; Preload)</h4>
+      <p>
+        <strong>Bolts</strong> pass through clearance holes and mate with nuts to clamp structural flanges, while <strong>cap screws</strong> thread directly into tapped holes in the base housing. Proper preload prevents joint separation under cyclic loads and is controlled using a calibrated torque wrench.
+      </p>
+
+      <h4>3.3 Keys (Torque Transmission)</h4>
+      <p>
+        A <strong>parallel key</strong> (DIN 6885 / IS 2048) fits into machined keyways on both the rotating shaft and the hub bore to prevent relative rotation and transmit shaft torque positively without relying solely on friction.
+      </p>
+
+      <div class="theory-diagram">
+        <svg width="680" height="195" viewBox="0 0 680 195" aria-label="Mechanical assembly schematic showing housing, dowel pins, bolts, screws, shaft, hub, and key">
+          <rect x="20" y="135" width="640" height="38" rx="4" fill="#dcecf8" stroke="#315775" stroke-width="2"/>
+          <text x="340" y="159" text-anchor="middle" font-size="14" font-weight="700" fill="#235779">Base Plate / Machine Bed (Datum A)</text>
+
+          <rect x="65" y="70" width="170" height="65" rx="4" fill="#edf4fa" stroke="#315775" stroke-width="2"/>
+          <text x="150" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#235779">Bearing Housing</text>
+
+          <rect x="92" y="118" width="14" height="36" rx="2" fill="#ffd994" stroke="#c65c16" stroke-width="2"/>
+          <text x="99" y="60" text-anchor="middle" font-size="12" fill="#c65c16" font-weight="700">Dowel Pin</text>
+          <line x1="99" y1="64" x2="99" y2="116" stroke="#c65c16" stroke-dasharray="3 2"/>
+
+          <rect x="195" y="52" width="16" height="92" rx="2" fill="#d5f1db" stroke="#27864b" stroke-width="2"/>
+          <rect x="189" y="45" width="28" height="10" rx="2" fill="#27864b"/>
+          <text x="203" y="36" text-anchor="middle" font-size="12" fill="#27864b" font-weight="700">Hex Bolt</text>
+
+          <rect x="275" y="88" width="245" height="28" fill="#e6eef5" stroke="#235779" stroke-width="2"/>
+          <text x="395" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#235779">Drive Shaft</text>
+
+          <rect x="355" y="64" width="105" height="72" rx="4" fill="#f5f6f7" stroke="#315775" stroke-width="2"/>
+          <text x="407" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#315779">Hub / Flange</text>
+
+          <rect x="382" y="82" width="52" height="12" rx="1" fill="#ffdf9b" stroke="#d97706" stroke-width="2"/>
+          <text x="408" y="54" text-anchor="middle" font-size="12" fill="#d97706" font-weight="700">Parallel Key</text>
+
+          <rect x="545" y="75" width="14" height="75" rx="2" fill="#dcecf8" stroke="#2589b9" stroke-width="2"/>
+          <rect x="540" y="68" width="24" height="9" rx="2" fill="#2589b9"/>
+          <text x="552" y="56" text-anchor="middle" font-size="12" fill="#2589b9" font-weight="700">Cap Screw</text>
+        </svg>
+      </div>
+
+      <h3>4. Functional Testing, Alignment Verification &amp; Quality Inspection</h3>
+      <div class="scroll">
+        <table class="vl-table">
+          <thead>
+            <tr>
+              <th>Verification Stage</th>
+              <th>Instrument / Method</th>
+              <th>Acceptance Criteria</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Functional Testing</strong></td>
+              <td>Torque transducer &amp; rotational backlash test under rated load</td>
+              <td>Zero key slip, backlash &le; 0.05&deg;, smooth rotation</td>
+            </tr>
+            <tr>
+              <td><strong>Alignment Verification</strong></td>
+              <td>Dial test indicator (DTI) on shaft &amp; feeler gauge at flange</td>
+              <td>Radial runout TIR &le; 0.030 mm; axial offset &le; 0.025 mm</td>
+            </tr>
+            <tr>
+              <td><strong>Quality Inspection</strong></td>
+              <td>Go / No-Go plug &amp; snap gauges, calibrated torque wrench audit</td>
+              <td>Go gauge enters, No-Go stops; all fasteners within &plusmn;10% torque</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>5. Inspection Decision Logic (Pseudocode)</h3>
+      <pre class="theory-example">1. Assemble locating Dowel Pins -> Verify housing datum alignment
+2. Insert Parallel Key into shaft keyway -> Slide Hub onto shaft
+3. Tighten Hex Bolts &amp; Cap Screws in cross-pattern to target torque T_tight
+4. Run Functional Test: apply T_load, measure slip &amp; vibration
+5. Run Alignment Verification: rotate shaft 360 deg, record Dial Indicator TIR
+6. Run Quality Inspection: check Go/No-Go fit &amp; torque audit -> PASS if all limits satisfied</pre>
+
+      <h3>6. Worked Example</h3>
+      <div class="theory-example">Given: Shaft diameter d = 30 mm, Key width b = 8 mm, Length L = 40 mm, Rated Torque T_load = 120 N·m
+Key Shear Stress: tau = (2 * 120,000 N·mm) / (30 * 8 * 40) = 25.0 MPa (Allowable = 60 MPa -> PASS)
+Dial Indicator Reading: max = +0.012 mm, min = -0.010 mm -> TIR = 0.022 mm (&le; 0.030 mm -> PASS)</div>
+
+      <h3>7. Advantages &amp; Limitations</h3>
+      <ul>
+        <li><strong>Advantages:</strong> Repeatable part interchangeability, positive torque transmission via keys, accurate datum registration via dowel pins, and objective Pass/Reject verification.</li>
+        <li><strong>Limitations:</strong> Over-tightening bolts can distort thin housings; improper assembly sequence (tightening bolts before seating dowel pins) introduces residual alignment stress.</li>
+      </ul>
+
+      <div class="cta-row">
+        <a class="cta-link" href="simulation.html">Proceed to Simulation &rarr;</a>
+      </div>
+    </main>
+  </div>
+
+  <footer>
+    <div class="footer-col">
+      <h4>Community Links</h4>
+      <ul>
+        <li><a href="https://www.vlab.co.in/" target="_blank" rel="noopener">Sakshat Portal</a></li>
+        <li><a href="https://www.vlab.co.in/" target="_blank" rel="noopener">Outreach Portal</a></li>
+        <li><a href="https://www.vlab.co.in/" target="_blank" rel="noopener">FAQ: Virtual Labs</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <ul>
+        <li>General Information: 011-26582050</li>
+        <li>Email: support@vlabs.ac.in</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Follow Us</h4>
+      <ul>
+        <li><a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">AGPL 3.0 License</a></li>
+        <li><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="js/shell.js"></script>
+</body>
+</html>
